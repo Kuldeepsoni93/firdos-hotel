@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Firdos Hotel, Ambala, Haryana. Hotel and short-term accommodation information and business registration details.">
+  <title>Firdos Hotel | Ambala, Haryana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #142a3a;
+      --navy2: #203e50;
+      --gold: #c99b55;
+      --cream: #f7f4ee;
+      --ink: #24313a;
+      --muted: #6d7880;
+      --white: #fff;
+      --line: #e8e4dc;
+      --shadow: 0 18px 55px rgba(20,42,58,.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: var(--navy); color: #e9edf0; font-size: 13px; padding: 9px 0; }
+    .topbar .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(20,42,58,.08); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center; color: var(--gold); border: 1px solid var(--gold); font-family: Georgia,serif; font-size: 23px; }
+    .brand-name { color: var(--navy); font-family: "Playfair Display",serif; font-size: 23px; font-weight: 700; line-height: 1.1; }
+    .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 600; color: #46545d; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; background: var(--gold); color: #172b38; border: 0; border-radius: 5px; padding: 12px 20px; font-weight: 700; font-size: 14px; transition: .2s; cursor: pointer; }
+    .nav-cta:hover, .btn:hover { background: #d9b477; transform: translateY(-2px); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; color: var(--navy); border-radius: 5px; padding: 8px 12px; font-size: 20px; }
+    .hero { background: linear-gradient(115deg, rgba(13,34,49,.94), rgba(25,57,73,.84)), radial-gradient(circle at 80% 20%, #8c7758, transparent 35%); color: white; min-height: 570px; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .hero:after { content: ""; position: absolute; width: 430px; height: 430px; border: 1px solid rgba(201,155,85,.35); border-radius: 50%; right: -90px; top: 60px; box-shadow: 0 0 0 35px rgba(201,155,85,.04), 0 0 0 75px rgba(201,155,85,.035); }
+    .hero-content { max-width: 680px; padding: 90px 0; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+    h1 { font: 700 clamp(43px, 7vw, 76px)/1.08 "Playfair Display",serif; margin: 18px 0; }
+    .hero p { max-width: 570px; color: #dbe2e6; font-size: 17px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; padding: 11px 20px; color: white; font-weight: 600; font-size: 14px; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .hero-note { margin-top: 42px; color: #c5d0d5; font-size: 12px; letter-spacing: .5px; }
+    .section { padding: 88px 0; }
+    .section-soft { background: var(--cream); }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .section-head h2 { font: 700 clamp(30px,4vw,43px)/1.2 "Playfair Display",serif; color: var(--navy); margin: 10px 0 12px; }
+    .section-head p { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .feature-panel { min-height: 340px; border-radius: 8px; background: linear-gradient(145deg,#19364a,#315568); padding: 38px; color: white; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .feature-panel:after { content: "F"; position: absolute; right: 8px; bottom: -105px; font: 400 360px Georgia,serif; color: rgba(255,255,255,.045); }
+    .feature-panel .big { font: 700 42px "Playfair Display",serif; color: var(--gold); }
+    .feature-panel p { color: #d6e0e4; max-width: 290px; position: relative; z-index: 1; }
+    .about-copy h3 { font: 700 28px "Playfair Display",serif; color: var(--navy); margin-bottom: 14px; }
+    .about-copy p { color: var(--muted); margin-bottom: 14px; }
+    .info-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 30px; }
+    .info-chip { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 17px; }
+    .info-chip strong { display: block; color: var(--navy); font-size: 17px; }
+    .info-chip span { color: var(--muted); font-size: 12px; }
+    .details-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .detail-card { background: white; border: 1px solid var(--line); border-radius: 7px; padding: 21px 23px; }
+    .detail-card small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-weight: 700; margin-bottom: 7px; }
+    .detail-card strong { color: var(--navy); font-size: 16px; overflow-wrap: anywhere; }
+    .status { display: inline-block; background: #e8f3ed; color: #28744d; padding: 4px 10px; border-radius: 30px; font-size: 12px; font-weight: 700; }
+    .nic-wrap { margin-top: 25px; background: white; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .nic-title { padding: 18px 22px; color: var(--navy); font-weight: 700; border-bottom: 1px solid var(--line); }
+    .nic-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .nic-table th,.nic-table td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .nic-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .7px; background: #fbfaf7; }
+    .nic-table tr:last-child td { border-bottom: 0; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px; }
+    .contact-card { background: var(--navy); color: white; padding: 35px; border-radius: 8px; }
+    .contact-card h3 { font: 700 27px "Playfair Display",serif; margin-bottom: 12px; }
+    .contact-card p { color: #cbd5da; margin-bottom: 25px; }
+    .contact-line { padding: 15px 0; border-top: 1px solid rgba(255,255,255,.15); }
+    .contact-line span { display: block; color: #aebdc5; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+    .contact-line strong { overflow-wrap: anywhere; }
+    .address-box { padding: 12px 0; }
+    .address-box h3 { font: 700 28px "Playfair Display",serif; color: var(--navy); margin-bottom: 14px; }
+    .address-box p { color: var(--muted); margin-bottom: 22px; }
+    .address-line { display: flex; gap: 13px; margin: 18px 0; }
+    .address-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; background: #f3eadb; color: #8a642e; border-radius: 50%; }
+    footer { background: #0d202d; color: #c1cbd0; padding: 28px 0; font-size: 13px; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    footer strong { color: white; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px; }
+      .nav-links.open { display: flex; }
+      .nav-cta { display: none; }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 75px 0; }
+      .about-grid,.contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .info-strip { grid-template-columns: 1fr; }
+      .details-grid { grid-template-columns: 1fr; }
+      .section { padding: 65px 0; }
+      .nic-wrap { overflow-x: auto; }
+      .nic-table { min-width: 580px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Ambala, Haryana, India</span>
+      <span>Udyam Registered Enterprise · Micro</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Firdos Hotel home">
+        <div class="brand-mark">F</div>
+        <div><div class="brand-name">Firdos Hotel</div><div class="brand-sub">Ambala · Haryana</div></div>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#registration">Registration</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="tel:9306546219">Call Us&nbsp; ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Welcome to Firdos Hotel</div>
+          <h1>Comfort &amp; Hospitality in Ambala</h1>
+          <p>Firdos Hotel is an Udyam-registered micro enterprise based in Ambala, Haryana, operating in the hotel and short-term accommodation sector.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Contact Information&nbsp; ↗</a>
+            <a class="btn-outline" href="#registration">View Registration Details</a>
+          </div>
+          <div class="hero-note">UDYAM-HR-01-0076391 &nbsp; · &nbsp; MICRO ENTERPRISE</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="feature-panel">
+          <div class="eyebrow">About the Enterprise</div>
+          <div>
+            <div class="big">Firdos Hotel</div>
+            <p>Hotel and short-term accommodation activity registered in Ambala, Haryana.</p>
+          </div>
+          <div class="hero-note">ESTABLISHED &amp; REGISTERED IN 2026</div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Who We Are</div>
+          <h3>A registered hotel enterprise</h3>
+          <p>Firdos Hotel is registered with the Ministry of Micro, Small and Medium Enterprises, Government of India, under the Udyam Registration system.</p>
+          <p>The enterprise is classified as a Micro enterprise for the 2026–27 classification year. Its National Industrial Classification activity falls under short-term accommodation.</p>
+          <div class="info-strip">
+            <div class="info-chip"><strong>Micro</strong><span>Enterprise type</span></div>
+            <div class="info-chip"><strong>Trading</strong><span>Major activity</span></div>
+            <div class="info-chip"><strong>Ambala</strong><span>District, Haryana</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="registration">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Official Business Information</div>
+          <h2>Udyam Registration Details</h2>
+          <p>Business information displayed from the Udyam Registration Certificate provided.</p>
+        </div>
+        <div class="details-grid">
+          <div class="detail-card"><small>Udyam Registration Number</small><strong>UDYAM-HR-01-0076391</strong></div>
+          <div class="detail-card"><small>Name of Enterprise</small><strong>FIRDOS HOTEL</strong></div>
+          <div class="detail-card"><small>Enterprise Type</small><strong><span class="status">Micro Enterprise</span></strong></div>
+          <div class="detail-card"><small>Classification Year</small><strong>2026–27</strong></div>
+          <div class="detail-card"><small>Major Activity</small><strong>Trading</strong></div>
+          <div class="detail-card"><small>Social Category</small><strong>OBC</strong></div>
+          <div class="detail-card"><small>Classification Date</small><strong>07/12/2026</strong></div>
+          <div class="detail-card"><small>Udyam Registration Date</small><strong>07/12/2026</strong></div>
+          <div class="detail-card"><small>Date of Incorporation / Registration</small><strong>08/01/2026</strong></div>
+          <div class="detail-card"><small>Business Commencement Date</small><strong>01/12/2026</strong></div>
+          <div class="detail-card"><small>Mobile Number</small><strong>9306546219</strong></div>
+          <div class="detail-card"><small>Email Address</small><strong>sumitvermaavc@gmail.com</strong></div>
+        </div>
+
+        <div class="nic-wrap">
+          <div class="nic-title">National Industrial Classification (NIC) Codes</div>
+          <table class="nic-table">
+            <thead><tr><th>NIC Level</th><th>Code</th><th>Activity Description</th></tr></thead>
+            <tbody>
+              <tr><td>NIC 2 Digit</td><td>55</td><td>Accommodation</td></tr>
+              <tr><td>NIC 4 Digit</td><td>5510</td><td>Short-term accommodation activities</td></tr>
+              <tr><td>NIC 5 Digit</td><td>55101</td><td>Hotels, inns, motels, resorts providing short-term lodging facilities; includes accommodation in house boats</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Get in Touch</div>
+          <h2>Contact &amp; Location</h2>
+          <p>For enquiries, use the contact information below.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Contact Firdos Hotel</h3>
+            <p>Reach out by phone or email for further information.</p>
+            <div class="contact-line"><span>Phone</span><strong>+91 93065 46219</strong></div>
+            <div class="contact-line"><span>Email</span><strong>sumitvermaavc@gmail.com</strong></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px">
+              <a class="btn" href="tel:9306546219">Call Now</a>
+              <a class="btn-outline" href="mailto:sumitvermaavc@gmail.com">Send Email</a>
+            </div>
+          </div>
+          <div class="address-box">
+            <h3>Our Business Address</h3>
+            <p>Official address details as shown on the registration certificate.</p>
+            <div class="address-line"><div class="address-icon">⌖</div><div><strong>Premises / Building</strong><br><span>KPS School</span></div></div>
+            <div class="address-line"><div class="address-icon">⌂</div><div><strong>Village / Town &amp; Block</strong><br><span>Ambala (certificate spelling: Amabala) · Ambala</span></div></div>
+            <div class="address-line"><div class="address-icon">⌖</div><div><strong>Road / Street</strong><br><span>Ambala Cantt</span></div></div>
+            <div class="address-line"><div class="address-icon">✉</div><div><strong>City / District / State / PIN</strong><br><span>Ambala, Ambala, Haryana – 133001, India</span></div></div>
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=KPS+School%2C+Ambala+Cantt%2C+Ambala%2C+Haryana+133001%2C+India">View on Google Maps&nbsp; ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> <strong>Firdos Hotel</strong>. All rights reserved.</span>
+      <span>Ambala, Haryana, India</span>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+      menuBtn.textContent = opened ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
